@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hotkey_description">Только считает нажатия кнопки «Громкость вниз»: три быстрых нажатия открывают или скрывают меню Apollon. Текст и содержимое экрана не читаются.</string>
+</resources>
