@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -14,3 +16,11 @@ jobs:
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: ApollonMobile-apk, path: app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error }
+      - name: Publish the APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ApollonMobile.apk
+          (cd addon && zip -qr ../addon.mcaddon ApollonBP ApollonRP)
+          mv addon.mcaddon ApollonItemESP.mcaddon
+          gh release create "build-${{ github.run_number }}" ApollonMobile.apk ApollonItemESP.mcaddon --title "Apollon Mobile ${{ github.run_number }}" --notes "Debug APK and Item ESP add-on"
